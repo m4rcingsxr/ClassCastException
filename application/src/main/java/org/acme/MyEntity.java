@@ -31,4 +31,6 @@ public class MyEntity {
     public Long id;
 
     public String field;
+
+    public Gender gender;
 }

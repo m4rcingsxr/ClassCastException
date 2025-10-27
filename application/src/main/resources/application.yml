@@ -1,0 +1,37 @@
+quarkus:
+  http:
+  flyway:
+    migrate-at-start: true
+    locations: db/migration
+  hibernate-orm:
+    physical-naming-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
+    packages: org.acme
+    unsupported-properties:
+      "hibernate.type.prefer_native_enum_types": true
+  datasource:
+    reactive:
+      url: postgresql://${DATABASE_URL}
+    jdbc:
+      url: jdbc:postgresql://${DATABASE_URL}
+    devservices:
+      username: quarkus
+      password: quarkus
+      enabled: true
+      image-name: postgres:17.5
+      port: 55432
+
+"%dev":
+  quarkus:
+    datasource:
+      reactive:
+        url: postgresql://localhost:55432/quarkus
+      jdbc:
+        url: jdbc:postgresql://localhost:55432/quarkus
+
+"%test":
+  quarkus:
+    datasource:
+      reactive:
+        url: postgresql://localhost:55432/quarkus
+      jdbc:
+        url: jdbc:postgresql://localhost:55432/quarkus
